@@ -1,16 +1,11 @@
 
--- Roblox Dev Toolkit
--- Inventory Management System
-
 local Inventory = {}
 
 local inventories = {}
 
 local function getInventory(player)
     local userId = player.UserId
-
     inventories[userId] = inventories[userId] or {}
-
     return inventories[userId]
 end
 
@@ -19,16 +14,12 @@ function Inventory.AddItem(player, itemName, amount)
         return false
     end
 
-    if typeof(amount) ~= "number"
-        or amount <= 0
-        or amount % 1 ~= 0 then
+    if typeof(amount) ~= "number" or amount <= 0 or amount % 1 ~= 0 then
         return false
     end
 
     local inventory = getInventory(player)
-
     inventory[itemName] = (inventory[itemName] or 0) + amount
-
     return true
 end
 
@@ -37,9 +28,7 @@ function Inventory.RemoveItem(player, itemName, amount)
         return false
     end
 
-    if typeof(amount) ~= "number"
-        or amount <= 0
-        or amount % 1 ~= 0 then
+    if typeof(amount) ~= "number" or amount <= 0 or amount % 1 ~= 0 then
         return false
     end
 
@@ -61,7 +50,6 @@ end
 
 function Inventory.GetItemCount(player, itemName)
     local inventory = getInventory(player)
-
     return inventory[itemName] or 0
 end
 
